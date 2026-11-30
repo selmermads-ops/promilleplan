@@ -14,10 +14,10 @@ const THEME = '<meta name="theme-color" content="#061033" data-pp-home>';
 const pages = ['index.html', 'forside/index.html']; // / og /forside er samme side
 
 // Forsiden er ren HTML/CSS nu: fjern Squarespaces JavaScript (kontekst, runtime, komponenter, site-bundle, header-script),
-// men behold Google Analytics og strukturerede data (JSON-LD). Undersiderne rører vi ikke – de bruger komponent-JS (accordion).
+// Behold kun strukturerede data (JSON-LD). Undersiderne bruger fortsat komponent-JS til udfoldelige afsnit.
 function stripSquarespaceScripts(html) {
-  const keep = (attrs, body) => /googletagmanager\.com/.test(attrs) || /\bgtag\(/.test(body) || /application\/ld\+json/.test(attrs);
-  html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>[ \t]*\n?/g, (m, attrs, body) => (keep(attrs, body) ? m : ''));
+  const keep = (attrs) => /application\/ld\+json/.test(attrs);
+  html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>[ \t]*\n?/g, (m, attrs) => (keep(attrs) ? m : ''));
   return html.replace(/<link\b[^>]*rel="(?:preconnect|dns-prefetch)"[^>]*squarespace[^>]*>[ \t]*\n?/g, '');
 }
 

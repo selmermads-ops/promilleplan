@@ -69,7 +69,7 @@ Forsidens indhold (hero med logo, "Aftenens overblik" og telefoner på vej-baggr
 (scriptet erstatter blokken i `index.html` og `forside/index.html`, den bliver ikke duplikeret). Header'en er skjult på forsiden,
 og sikkerhedsteksten i footeren er fjernet dér, fordi den står fremhævet i selve indholdet. Undersiderne er uændrede.
 
-**Uden Squarespace-scripts:** `apply-home.mjs` fjerner al Squarespace-JavaScript fra de to forsider (kun Google Analytics og
+**Uden Squarespace-scripts:** `apply-home.mjs` fjerner al Squarespace-JS fra de to forsider (kun
 strukturerede data bliver stående) og komprimerer overflødig indrykning. Forsiden hentes derfor uden kald til Squarespace, og
 siden er ca. 68 kB HTML. Undersiderne (privatliv m.fl.) bruger stadig Squarespaces komponent-JS til de foldbare afsnit.
 `node tools/fix-social-meta.mjs` sørger for, at delingsbilledet (`og:image` m.fl.) er en fuld adresse på alle sider.
@@ -82,8 +82,8 @@ siden er ca. 68 kB HTML. Undersiderne (privatliv m.fl.) bruger stadig Squarespac
 
 - Siden er **statisk**: der er ingen redigering online. HTML-filerne i roden (`index.html`, `forside/`, `privatliv/` osv.)
   er kilden – ret dem direkte. Squarespace er opsagt, og `tools/arkiv/mirror.mjs` må ikke køres mere (se `tools/arkiv/README.md`).
-- Squarespaces egen statistik (`/api/census/RecordHit`) svarer 404 og gør ingenting. Det er ufarligt.
-- Google Analytics (`G-PR4M1K4M94`) er bevaret som på originalen. Fjern `gtag`-scriptet i `<head>`, hvis du ikke vil have det.
+- Squarespace-statistik er slået fra på undersiderne med den indbyggede Census-afbryder og restriktiv cookieindstilling. Den kopierede runtime tjekker afbryderen før statistikmodulets prøve af browserlageret.
+- Google Analytics er fjernet fra alle sider, også forsidealiaset.
 - Cart-koden fra Squarespace følger med, men er inaktiv (siden har ingen webshop).
 
 ## Værktøjer
